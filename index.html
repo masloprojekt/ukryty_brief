@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Ukrytego Briefu™ – Nano Banana dla projektantów</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --purple: #7B21C8;
+    --purple-dark: #5B0FA8;
+    --yellow: #F5C500;
+    --black: #111;
+    --gray-bg: #F5F5F5;
+    --white: #fff;
+    --max: 760px;
+  }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: var(--black); background: var(--white); font-size: 17px; line-height: 1.7; }
+  a { color: inherit; text-decoration: none; }
+
+  /* TOPBAR */
+  .topbar { background: var(--purple); padding: 14px 20px; display: flex; align-items: center; justify-content: center; gap: 32px; flex-wrap: wrap; }
+  .topbar-text { color: var(--yellow); font-weight: 800; font-size: 18px; text-align: center; }
+  .countdown { display: flex; gap: 10px; }
+  .countdown-unit { background: #111; color: #fff; border-radius: 8px; padding: 8px 16px; text-align: center; min-width: 64px; }
+  .countdown-unit .num { font-size: 22px; font-weight: 800; display: block; }
+  .countdown-unit .lbl { font-size: 11px; opacity: .7; }
+
+  /* SECTIONS */
+  .section { padding: 60px 20px; }
+  .section--purple { background: var(--purple); color: #fff; }
+  .section--gray { background: var(--gray-bg); }
+  .inner { max-width: var(--max); margin: 0 auto; }
+
+  /* HERO */
+  .hero { padding: 50px 20px 40px; text-align: center; }
+  .hero .eyebrow { font-weight: 700; font-size: 15px; letter-spacing: .05em; margin-bottom: 16px; }
+  .hero h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 900; line-height: 1.2; margin-bottom: 24px; }
+  .hero h1 .accent { color: var(--purple); }
+  .hero .sub { font-size: 18px; font-weight: 400; max-width: 640px; margin: 0 auto 32px; }
+  .hero .sub strong { font-weight: 800; }
+  .hero-image { width: 100%; max-width: 520px; margin: 0 auto 32px; background: #e0e0e0; border-radius: 12px; height: 280px; display: flex; align-items: center; justify-content: center; color: #888; font-size: 14px; border: 2px dashed #bbb; }
+
+  /* BENEFITS LIST */
+  .benefits { list-style: none; margin: 0 auto 36px; max-width: 400px; text-align: left; }
+  .benefits li { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; padding: 6px 0; }
+  .benefits li::before { content: '›'; color: var(--purple); font-size: 22px; font-weight: 900; flex-shrink: 0; }
+
+  /* CTA BUTTON */
+  .btn { display: inline-block; background: var(--purple); color: var(--yellow); font-weight: 800; font-size: 18px; padding: 16px 42px; border-radius: 10px; cursor: pointer; transition: background .2s, transform .1s; }
+  .btn:hover { background: var(--purple-dark); transform: translateY(-1px); }
+  .btn--outline { background: transparent; border: 3px solid var(--yellow); color: var(--yellow); }
+  .btn--outline:hover { background: rgba(255,255,255,.1); }
+  .cta-wrap { text-align: center; margin: 12px 0; }
+  .cta-note { font-size: 13px; opacity: .6; margin-top: 8px; }
+
+  /* PURPLE STATEMENT */
+  .statement { font-size: clamp(22px, 4vw, 36px); font-weight: 900; line-height: 1.25; }
+  .statement .y { color: var(--yellow); }
+
+  /* PROSE */
+  .prose p { margin-bottom: 18px; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { font-weight: 800; }
+
+  /* SECTION HEADING */
+  .sh { font-size: clamp(20px, 3.5vw, 30px); font-weight: 900; line-height: 1.3; margin-bottom: 20px; }
+  .sh .y { color: var(--yellow); }
+  .sh .p { color: var(--purple); }
+
+  /* STORY BLOCK */
+  .story-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media(min-width:600px){ .story-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* MOMENT BLOCK */
+  .quote-block { border-left: 5px solid var(--yellow); padding: 16px 20px; background: rgba(255,255,255,.08); border-radius: 0 8px 8px 0; margin: 24px 0; font-style: italic; font-size: 18px; }
+
+  /* STEPS */
+  .steps { list-style: none; counter-reset: step; }
+  .steps li { counter-increment: step; display: flex; gap: 16px; margin-bottom: 20px; align-items: flex-start; }
+  .steps li::before { content: counter(step); background: var(--yellow); color: var(--purple-dark); font-weight: 900; font-size: 18px; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+
+  /* TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+  .tag { background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3); border-radius: 20px; padding: 6px 16px; font-size: 14px; font-weight: 600; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li { padding: 10px 0; border-bottom: 1px solid #eee; display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li .icon { color: var(--purple); font-weight: 900; font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* BONUS */
+  .bonus-card { background: var(--white); border-radius: 12px; padding: 28px; margin-bottom: 20px; box-shadow: 0 2px 16px rgba(0,0,0,.08); }
+  .bonus-card .badge { display: inline-block; background: var(--yellow); color: var(--purple-dark); font-weight: 900; font-size: 13px; border-radius: 4px; padding: 3px 10px; margin-bottom: 12px; }
+  .bonus-card h3 { font-size: 19px; font-weight: 900; margin-bottom: 10px; }
+  .bonus-card .value { font-size: 13px; color: #888; margin-top: 12px; }
+
+  /* AUTHOR */
+  .author { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  .author-photo { width: 140px; height: 140px; border-radius: 50%; background: #ddd; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #999; font-size: 13px; border: 4px solid var(--purple); text-align: center; }
+  .author-text { flex: 1; min-width: 220px; }
+  .author-text h3 { font-size: 22px; font-weight: 900; margin-bottom: 8px; }
+
+  /* GUARANTEE */
+  .guarantee { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; background: var(--gray-bg); border-radius: 12px; padding: 28px; }
+  .guarantee-icon { font-size: 56px; flex-shrink: 0; }
+  .guarantee-text h3 { font-weight: 900; font-size: 20px; margin-bottom: 8px; }
+
+  /* PRICING */
+  .price-box { background: var(--purple); border-radius: 16px; padding: 36px; text-align: center; color: #fff; max-width: 480px; margin: 0 auto; }
+  .price-old { font-size: 22px; text-decoration: line-through; opacity: .5; }
+  .price-new { font-size: 56px; font-weight: 900; color: var(--yellow); line-height: 1; margin: 8px 0 4px; }
+  .price-note { font-size: 14px; opacity: .7; margin-bottom: 24px; }
+  .price-includes { text-align: left; margin: 24px 0; }
+  .price-includes li { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.15); font-size: 15px; }
+  .price-includes li:last-child { border: none; }
+  .price-includes li::before { content: '✓'; color: var(--yellow); font-weight: 900; flex-shrink: 0; }
+
+  /* FAQ */
+  .faq-item { border-bottom: 1px solid #ddd; padding: 20px 0; }
+  .faq-item h3 { font-weight: 800; font-size: 17px; margin-bottom: 8px; }
+
+  /* PLACEHOLDER */
+  .placeholder-img { width: 100%; background: #e8e8e8; border-radius: 10px; border: 2px dashed #bbb; display: flex; align-items: center; justify-content: center; color: #999; font-size: 13px; }
+
+  /* DIVIDER */
+  .divider { height: 2px; background: linear-gradient(90deg, transparent, var(--purple), transparent); margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR COUNTDOWN -->
+<div class="topbar">
+  <div class="topbar-text">Promocyjna cena -80% ważna tylko przez 24 godziny!</div>
+  <div class="countdown">
+    <div class="countdown-unit"><span class="num" id="h">00</span><span class="lbl">Godzin</span></div>
+    <div class="countdown-unit"><span class="num" id="m">00</span><span class="lbl">Minut</span></div>
+    <div class="countdown-unit"><span class="num" id="s">00</span><span class="lbl">Sekund</span></div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero inner" style="max-width:var(--max); margin: 0 auto;">
+  <div class="eyebrow">System Ukrytego Briefu™</div>
+  <h1>
+    <span class="accent">Architekcie!</span><br>
+    To nie AI jest Twoim problemem<br>
+    Twoim problemem jest brak procesu, który <span class="accent">zamienia obrazy w decyzje projektowe.</span>
+  </h1>
+  <p class="sub"><strong>Pokażę Ci jak przestać generować przypadkowe wizualizacje</strong> i zacząć używać AI jako <strong>realnego narzędzia w procesie projektowym.</strong></p>
+
+  <div class="hero-image">[ placeholder – grafika / mockup kursu ]</div>
+
+  <ul class="benefits">
+    <li>szybsze decyzje projektowe</li>
+    <li>lepsze prowadzenie klienta</li>
+    <li>zamiana briefu w spójny obraz</li>
+  </ul>
+
+  <div class="cta-wrap">
+    <a href="#LINK-DO-KOSZYKA" class="btn">Dołącz teraz! &rarr;</a>
+    <div class="cta-note">Jednorazowa płatność · 30 dni gwarancji zwrotu</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PROBLEM -->
+<section class="section section--purple">
+  <div class="inner">
+    <p class="statement">
+      <span class="y">Większość projektantów</span> używa dziś AI w sposób, który bardziej <span class="y">szkodzi procesowi projektowemu,</span> niż mu pomaga.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="inner prose">
+    <p>Generują dziesiątki efektownych obrazów, ale nadal nie wiedzą, jaki naprawdę ma być kierunek projektu. Klient patrzy na ładne wizualizacje, ale decyzje wcale nie stają się prostsze. Wręcz przeciwnie - robi się jeszcze większy chaos.</p>
+    <p>Jeśli Ty chcesz używać AI tak, żeby <strong>szybciej dochodzić do trafnych decyzji projektowych</strong>, lepiej prowadzić klienta i zamieniać brief w spójny obraz... to właśnie o tym chcę Ci powiedzieć.</p>
+    <p><strong>Przestań traktować AI jak generator przypadkowych inspiracji i zacznij używać go jak realnego wsparcia w procesie projektowym...</strong> za chwilę pokażę Ci, jak to zrobić.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AGITACJA -->
+<section class="section section--gray">
+  <div class="inner">
+    <h2 class="sh">Założę się, że już tego próbowałeś.</h2>
+    <div class="prose">
+      <p>Wrzucałeś prompty. Testowałeś różne obrazy. Zmieniałeś style. Próbowałeś uzyskać ładniejszy klimat, lepsze światło, bardziej premium efekt.</p>
+      <p>I co?</p>
+      <p>Czasem wychodziło coś ciekawego. Ale bardzo często efekt był przypadkowy. Raz za bardzo odjeżdżała geometria. Innym razem obraz wyglądał świetnie, ale nie miał nic wspólnego z realnym projektem. A klient dalej nie podejmował decyzji, chociaż powinien.</p>
+      <p><strong>Może nawet czułeś, że AI potrafi dużo, ale nie do końca wiadomo, jak wpiąć je w prawdziwą pracę projektanta, żeby to miało sens, porządek i przełożenie na realny projekt.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCES – zapowiedź -->
+<section class="section">
+  <div class="inner">
+    <h2 class="sh">Za chwilę pokażę Ci proces, dzięki któremu przestaniesz generować przypadkowe obrazki i zaczniesz używać Nano Banana jako narzędzia do prowadzenia projektu:</h2>
+    <ol class="steps">
+      <li>od <strong>Ukrytego Briefu,</strong></li>
+      <li>przez <strong>moodboard</strong></li>
+      <li><strong>wizualizację kierunku</strong></li>
+      <li>aż po <strong>prezentację projektu klientowi.</strong></li>
+    </ol>
+    <p>To oznacza, że zamiast chaosu dostaniesz <strong>workflow.</strong><br>
+    Zamiast zgadywania – <strong>lepsze decyzje.</strong><br>
+    A zamiast efektownych, ale pustych obrazów – <strong>materiały, które naprawdę pomagają projektować i komunikować projekt.</strong></p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AUTOR -->
+<section class="section section--gray">
+  <div class="inner">
+    <div class="author">
+      <div class="author-photo">[ zdjęcie<br>Macieja ]</div>
+      <div class="author-text">
+        <h3>Maciej Słowiński</h3>
+        <div class="prose">
+          <p>Jestem architektem i prowadzę własną pracownię od 2006 roku. Od 2022 roku intensywnie zgłębiam wykorzystanie AI w procesie projektowym.</p>
+          <p>Nie interesuje mnie AI jako ciekawostka. Interesuje mnie tylko jedno: jak wykorzystać ją tak, żeby realnie pomagała w procesie projektowym.</p>
+          <p>Prowadzę szkolenia, konsultacje i prelekcje o AI w branży projektowej. Na co dzień łączę klasyczne myślenie projektowe z nowoczesnymi narzędziami, opartymi na AI.</p>
+          <p>I właśnie dlatego nie pokażę Ci tutaj kolejnego zbioru trików. Pokażę Ci sposób myślenia i konkretny proces, który ma sens z punktu widzenia projektanta.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HISTORIA / MOMENT PRZEŁOMOWY -->
+<section class="section">
+  <div class="inner prose">
+    <h2 class="sh">Moment przełomowy</h2>
+    <p>Moment przełomowy nie polegał u mnie na tym, że AI nagle zrobiła coś spektakularnego. Przeciwnie. Chodziło o frustrację.</p>
+    <p>Widziałem coraz więcej efektownych obrazów generowanych przez AI. Widziałem zachwyt narzędziami. Widziałem obietnicę, że teraz wszystko będzie szybsze, łatwiejsze i niemal automatyczne.</p>
+    <p>A jednocześnie czułem bardzo wyraźnie, że w pracy projektanta to nie wystarcza. Bo piękny obraz nie jest jeszcze projektem. A narzędzie, które nie pomaga podejmować decyzji, bardzo łatwo zamienia się w kolejne źródło szumu.</p>
+    <p>Brief klienta prawie nigdy nie jest pełny. Klient mówi: <em>"ma być nowocześnie, ale przytulnie"</em>, <em>"elegancko, ale bez nadęcia"</em>, <em>"jasno, ale nie sterylnie"</em>. I właśnie tu zaczyna się prawdziwa praca projektanta. Trzeba wyczuć sens. Odczytać emocję. Zobaczyć to, czego klient nie potrafi nazwać wprost.</p>
+    <p>Kiedy pojawiły się narzędzia AI, naturalnie zacząłem je testować. Najpierw z ciekawości. Potem coraz bardziej praktycznie. Ale szybko zauważyłem, że większość ludzi używa ich w odwrotny sposób. Zaczynają od efektu końcowego. Chcą od razu wygenerować finalny obraz. A przecież problem prawie nigdy nie leży na końcu procesu. Problem leży wcześniej – w uchwyceniu właściwego kierunku.</p>
+
+    <div class="quote-block" style="border-left-color: var(--purple); background: #f5f0ff;">
+      I wtedy zrozumiałem, że największym problemem projektantów nie jest brak dostępu do AI.<br><strong>Największym problemem jest brak procesu, który zamienia AI w narzędzie wspierające decyzje projektowe.</strong>
+    </div>
+
+    <p>Bo bez procesu AI zaczyna przejmować uwagę. Daje złudzenie postępu. Podsuwa kolejne warianty. Kusi, żeby generować więcej i więcej. Ale wcale nie przybliża Cię do sedna projektu.</p>
+    <p>A sednem nie jest ładny obraz. Sednem jest trafna decyzja projektowa i umiejętność pokazania jej klientowi w taki sposób, żeby ją poczuł i zrozumiał.</p>
+  </div>
+</section>
+
+<!-- TAGI – obszary pracy -->
+<section class="section section--purple">
+  <div class="inner">
+    <p class="statement" style="margin-bottom: 24px;">Kiedy AI dostaje <span class="y">właściwe dane wejściowe</span> i pracuje we właściwym miejscu procesu, <span class="y">przestaje przeszkadzać, a zaczyna pomagać.</span></p>
+    <div class="tags">
+      <span class="tag">zmiany materiałów</span>
+      <span class="tag">korekty układu</span>
+      <span class="tag">tworzenie ujęć</span>
+      <span class="tag">przygotowanie plansz</span>
+      <span class="tag">tworzenie animacji</span>
+      <span class="tag">geometria</span>
+      <span class="tag">kadr</span>
+      <span class="tag">światło</span>
+      <span class="tag">materiał</span>
+      <span class="tag">emocja</span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="inner prose">
+    <p>Przełom pojawił się wtedy, kiedy przestałem pytać: <em>"co jeszcze można wygenerować?"</em></p>
+    <p>Zacząłem pytać inaczej: <strong>"na jakim etapie procesu jestem i po co dokładnie potrzebuję obrazu?"</strong></p>
+    <p>W tym momencie wszystko zaczęło się układać. AI przestała być pokazem możliwości. Zaczęła być wykonawcą we właściwym miejscu procesu.</p>
+    <p>Najpierw uporządkowałem sam punkt wejścia. Zamiast zaczynać od przypadkowych promptów, zacząłem od briefu i tego, co nazwałem <strong>Ukrytym Briefem</strong> – czyli emocjonalnej warstwy projektu, której klient zwykle nie umie wypowiedzieć wprost.</p>
+    <p>Potem zacząłem budować z tego moodboardy emocji i wizualizacje kierunku. Nie po to, żeby zachwycać obrazkiem, tylko po to, żeby klient mógł lepiej wybrać kierunek.</p>
+    <p>Kolejnym krokiem było łączenie geometrii i emocji. Rzut 2D, szkic, model 3D albo zdjęcie istniejącej przestrzeni przestawały być oderwanymi materiałami. Stawały się wejściem do spójnego procesu wizualnego.</p>
+
+    <div class="placeholder-img" style="height:200px; margin: 24px 0;">[ placeholder – schemat/diagram procesu ]</div>
+
+    <p>Nagle przestało chodzić o to, ile obrazów potrafię wygenerować. Zaczęło chodzić o to, jak szybko mogę dojść do sensownego kierunku i dobrze go zakomunikować.</p>
+    <p>Ogromna część treści o AI w projektowaniu pokazuje głównie efekt. Pokazuje spektakularne obrazki. Pokazuje "wow". Ale prawie nikt nie pokazuje tego, jak wpiąć te narzędzia w realny proces projektowy. Jak przejść od briefu do decyzji. Jak używać obrazu nie do zabawy, tylko do prowadzenia klienta i porządkowania pracy.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NAJWIĘKSZE KŁAMSTWO -->
+<section class="section section--purple">
+  <div class="inner">
+    <p class="statement"><span class="y">Największym kłamstwem</span> w świecie AI dla projektantów jest to, że wystarczy umieć pisać prompty, żeby dobrze z niej korzystać.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="inner prose">
+    <p>Jeśli nie wiesz, po co tworzysz obraz, z czego on ma wynikać i jaką decyzję ma wspierać, to nawet najlepszy prompt tylko szybciej wygeneruje chaos.</p>
+    <p>Najłatwiej sprzedaje się zachwyt. Najłatwiej klikają się krótkie demonstracje. Najłatwiej pokazać jeden spektakularny obraz i powiedzieć: <em>"zobacz, co potrafi AI"</em>. Tylko że projektant wnętrz nie potrzebuje kolejnej demonstracji. Potrzebuje procesu, który da się wdrożyć we własnej pracy.</p>
+    <p>Kiedy zacząłem pracować w ten sposób, AI stała się dla mnie czymś znacznie bardziej wartościowym. Zamiast szukać pojedynczego genialnego promptu, zacząłem budować sekwencje działań. Zamiast losowych referencji, zacząłem świadomie dobierać obrazy według ich funkcji: geometria, kadr, światło, materiał, emocja.</p>
+    <p>I właśnie wtedy <strong>Nano Banana</strong> przestał być dla mnie ciekawostką. Stał się szybkim interfejsem do pracy z obrazem, kierunkiem estetycznym i komunikacją projektową.</p>
+    <p>To podejście sprawdza się, gdy chcesz przełożyć rzut 2D na rzut 3D z lotu ptaka. Sprawdza się, gdy masz szkic albo model i chcesz zobaczyć projekt w duchu Ukrytego Briefu. Sprawdza się, gdy potrzebujesz zmienić materiały, dopracować ujęcie, przygotować planszę albo zamienić serię kadrów w krótką opowieść o wnętrzu.</p>
+    <p>Kiedy zaczynasz pracować z AI w taki sposób, nie zyskujesz tylko lepszych obrazów. Zyskujesz większy spokój w procesie. Lepszą rozmowę z klientem. Większą odwagę w pokazywaniu kierunku. Mniej chaosu. Więcej sprawczości. AI nie zabiera Ci wtedy roli projektanta. Ona zaczyna tę rolę wzmacniać.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CO DOSTAJESZ -->
+<section class="section section--gray">
+  <div class="inner">
+    <h2 class="sh">Właśnie dlatego stworzyłem <span class="p">System Ukrytego Briefu™</span></h2>
+    <div class="prose" style="margin-bottom: 28px;">
+      <p>Nie po to, żeby pokazać Ci kolejne modne narzędzie. Stworzyłem go po to, żeby dać Ci gotowy, uporządkowany sposób pracy z AI w projektowaniu wnętrz i architekturze jednorodzinnej – tak, żebyś mógł szybciej przechodzić od briefu do obrazu, od obrazu do decyzji i od decyzji do komunikacji projektu.</p>
+      <p>Żeby dojść do tego procesu, musiałem połączyć kilka światów naraz: wieloletnią praktykę projektową, własne testy narzędzi AI, analizę ich ograniczeń oraz setki małych obserwacji z codziennej pracy. To nie powstało w jeden wieczór.</p>
+    </div>
+
+    <ul class="checklist">
+      <li><span class="icon">›</span><span>2 konkretne sposoby użycia Nano Banana, które w 5–10 minut zamieniają je w narzędzie do podejmowania decyzji projektowych (zamiast generowania przypadkowych obrazków)</span></li>
+      <li><span class="icon">›</span><span>Jak skrócić czas dochodzenia do kierunku projektu nawet o 30–50% — bez zgadywania i ciągłych poprawek</span></li>
+      <li><span class="icon">›</span><span>Dlaczego większość projektantów traci nawet 10–15 godzin tygodniowo na obrazy, które nic nie wnoszą — i jak to zatrzymać</span></li>
+      <li><span class="icon">›</span><span>Jak w 1 rozmowie wydobyć z klienta decyzję, nawet jeśli mówi „sam nie wiem czego chcę"</span></li>
+      <li><span class="icon">›</span><span>Prosty schemat 3 kroków, który sprawia, że klient zaczyna wybierać kierunek zamiast kręcić się w kółko</span></li>
+      <li><span class="icon">›</span><span>Jak z jednego briefu stworzyć 3–5 realnych koncepcji projektu, które faktycznie się od siebie różnią</span></li>
+      <li><span class="icon">›</span><span>Jak w 3–5 minut zobaczyć układ przestrzeni i wychwycić błędy, które normalnie wychodzą dopiero na etapie realizacji</span></li>
+      <li><span class="icon">›</span><span>Jak używać szkicu, modelu lub zdjęcia w 1 konkretnym układzie wejścia, dzięki któremu AI przestaje „odjeżdżać"</span></li>
+      <li><span class="icon">›</span><span>Jak testować materiały i klimat wnętrza nawet 10x szybciej — bez budowania wszystkiego od zera</span></li>
+      <li><span class="icon">›</span><span>Dlaczego aż 80% wizualizacji wygląda dobrze… ale nie prowadzi do żadnej decyzji — i jak to odwrócić</span></li>
+      <li><span class="icon">›</span><span>Jak tworzyć obrazy, które w kilka minut prowadzą klienta do decyzji — zamiast zwiększać chaos</span></li>
+      <li><span class="icon">›</span><span>Jak zamienić 3–7 obrazów w spójną historię projektu, która sprzedaje Twoją koncepcję</span></li>
+      <li><span class="icon">›</span><span>Jak wpiąć AI w swój workflow w 1 dzień, żeby odzyskać kontrolę nad projektem i przestać działać metodą prób i błędów</span></li>
+    </ul>
+
+    <div class="cta-wrap" style="margin-top: 36px;">
+      <a href="#LINK-DO-KOSZYKA" class="btn">Chcę ten system &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- BONUSY -->
+<section class="section">
+  <div class="inner">
+    <h2 class="sh" style="text-align:center; margin-bottom: 32px;">To jeszcze nie wszystko...<br>Dodatkowo otrzymasz <span class="p">3 bonusy</span></h2>
+
+    <div class="bonus-card">
+      <div class="badge">BONUS #1</div>
+      <h3>Schemat Systemu Ukrytego Briefu™</h3>
+      <p>Gotowy model pracy, który pokazuje dokładnie, jak przejść od briefu → do decyzji projektowej → do komunikacji projektu. Dzięki temu od razu widzisz, gdzie AI wchodzi w proces, nie działasz metodą prób i błędów, szybciej wdrażasz cały system w swojej pracy.</p>
+      <div class="placeholder-img" style="height:140px; margin-top: 16px;">[ placeholder – grafika schematu ]</div>
+      <div class="value">Wartość: 197 zł</div>
+    </div>
+
+    <div class="bonus-card">
+      <div class="badge">BONUS #2</div>
+      <h3>Promptbook Nano Banana dla projektantów</h3>
+      <p>Zestaw sprawdzonych promptów, które możesz od razu wykorzystać w projektach. Bez testowania. Bez zgadywania. Bez tracenia godzin.</p>
+      <p style="margin-top: 12px;">Znajdziesz tam konkretne prompty do: pracy na obrazach wejściowych, budowania kierunku projektu, kontroli stylu i atmosfery, utrzymywania spójności wizualnej.</p>
+      <div class="value">Wartość: 497 zł</div>
+    </div>
+
+    <div class="bonus-card">
+      <div class="badge">BONUS #3</div>
+      <h3>Gotowy scenariusz nagrania wideo typu SPRZEDAŻ KURSU</h3>
+      <p>Otrzymasz schemat nagrania sprzedażowego, który jest wykorzystywany przez profesjonalnych i doświadczonych twórców kursów internetowych.</p>
+      <div class="value">Wartość: 497 zł</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PODSUMOWANIE / PRICING -->
+<section class="section section--purple">
+  <div class="inner">
+    <h2 class="sh y" style="text-align:center; margin-bottom: 32px; color: #fff;">Podsumowując. Oto co dostajesz:</h2>
+
+    <div class="price-box" style="background: rgba(0,0,0,.25);">
+      <ul class="price-includes" style="color:#fff;">
+        <li>System Ukrytego Briefu™ – Nano Banana w formie uporządkowanych atomowych lekcji</li>
+        <li>Praca na Ukrytym Briefie, moodboardach emocji, wizualizacjach, rzutach 2D i 3D, szkicach i prezentacji projektu</li>
+        <li>Dostęp do wszystkich materiałów kursu na 6 miesięcy</li>
+        <li><strong>BONUS #1</strong> – Schemat Systemu Ukrytego Briefu™ (wartość 197 zł)</li>
+        <li><strong>BONUS #2</strong> – Promptbook Nano Banana (wartość 497 zł)</li>
+        <li><strong>BONUS #3</strong> – Scenariusz wideo sprzedażowego (wartość 497 zł)</li>
+      </ul>
+      <div class="price-old">490 zł</div>
+      <div class="price-new">97 zł</div>
+      <div class="price-note">Jednorazowa płatność · Dostęp od razu po zakupie</div>
+      <a href="#LINK-DO-KOSZYKA" class="btn btn--outline" style="font-size: 20px; padding: 18px 48px;">Kupuję teraz &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- GWARANCJA -->
+<section class="section">
+  <div class="inner">
+    <div class="guarantee">
+      <div class="guarantee-icon">🛡️</div>
+      <div class="guarantee-text">
+        <h3>30 dni gwarancji satysfakcji</h3>
+        <p>Jeśli uznasz, że ten kurs nie pomaga Ci lepiej zrozumieć, jak używać Nano Banana i AI w procesie projektowym, po prostu napisz do mnie w ciągu 30 dni od zakupu, a zwrócę Ci pieniądze. Chcę, żebyś dołączył do tego kursu z poczuciem bezpieczeństwa, a nie z obawą, że ryzykujesz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PILNOŚĆ -->
+<section class="section section--gray">
+  <div class="inner" style="text-align: center;">
+    <h2 class="sh" style="margin-bottom: 16px;">Na ten moment system wraz z bonusami jest dostępny za <span class="p">97 zł.</span></h2>
+    <p style="margin-bottom: 28px; max-width: 600px; margin-left: auto; margin-right: auto;">Nie zakładam, że ta cena będzie utrzymywana bez końca, bo to jeden z elementów większej AIkademii Procesu Projektowego, którą rozwijam. Im więcej materiałów będzie wokół niego powstawać, tym bardziej naturalne będzie podniesienie wartości całego ekosystemu.</p>
+    <a href="#LINK-DO-KOSZYKA" class="btn">Dołącz teraz &rarr;</a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="inner">
+    <h2 class="sh" style="margin-bottom: 24px;">Popularne pytania i odpowiedzi</h2>
+    <div class="faq-item">
+      <h3>Dlaczego jest tak tanio?</h3>
+      <p>Chciałbym, aby wszyscy projektanci, którzy chcą używać AI mądrzej, mogli to zrobić bez bariery cenowej. Trwa promocja, więc cena jest czasowo obniżona.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Kiedy otrzymam dostęp i na ile?</h3>
+      <p>Materiały są dostępne od razu po zakupie. Kupując podczas promocji, otrzymujesz dostęp do całego kursu na 6 miesięcy i możesz wracać do niego zawsze, gdy chcesz uporządkować kolejny projekt.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Nie widzę odpowiedzi na moje pytanie</h3>
+      <p>Napisz na <strong>[ adres e-mail ]</strong> — odpiszę w ciągu 48h.</p>
+    </div>
+
+    <div class="cta-wrap" style="margin-top: 40px;">
+      <a href="#LINK-DO-KOSZYKA" class="btn">Kupuję System Ukrytego Briefu™ &rarr;</a>
+      <div class="cta-note">30 dni gwarancji zwrotu · Dostęp od razu po zakupie</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: var(--purple); color: rgba(255,255,255,.7); text-align: center; padding: 24px 20px; font-size: 13px;">
+  <p>2026 © AIkademia Procesu Projektowego &nbsp;·&nbsp; <a href="#" style="color: rgba(255,255,255,.6);">Regulamin</a> &nbsp;·&nbsp; <a href="#" style="color: rgba(255,255,255,.6);">Polityka prywatności</a></p>
+</footer>
+
+<script>
+  // Countdown – 24h od załadowania strony (można podpiąć pod konkretny deadline)
+  const end = new Date().getTime() + 24*60*60*1000;
+  function tick(){
+    const now = new Date().getTime();
+    const diff = Math.max(0, end - now);
+    const h = Math.floor(diff/3600000);
+    const m = Math.floor((diff%3600000)/60000);
+    const s = Math.floor((diff%60000)/1000);
+    document.getElementById('h').textContent = String(h).padStart(2,'0');
+    document.getElementById('m').textContent = String(m).padStart(2,'0');
+    document.getElementById('s').textContent = String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
